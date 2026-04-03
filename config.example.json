@@ -1,0 +1,10 @@
+{
+  "chatGuid": "PASTE_YOUR_CHAT_GUID_HERE",
+  "pollIntervalMs": 10000,
+  "participants": [
+    { "senderId": "Me", "name": "Your Name" },
+    { "senderId": "+15551234567", "name": "Friend 1" },
+    { "senderId": "+15559876543", "name": "Friend 2" },
+    { "senderId": "+15555555555", "name": "Friend 3" }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "weight-tracker-demo",
+  "version": "1.0.0",
+  "description": "A plug-and-play iMessage weight tracking bot + dashboard, built on imessage-bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "daemon": "npx tsx src/daemon.ts",
+    "migrate": "npx tsx scripts/migrate.ts",
+    "seed": "npx tsx scripts/seed-demo.ts",
+    "find-chats": "npx tsx -e \"import('imessage-bot').then(m => { const {findChats,getChatParticipants} = m; const chats = findChats({limit:50}); const groups = chats.filter(c=>c.isGroup); const direct = chats.filter(c=>!c.isGroup); if(groups.length){console.log('─── Group Chats ───');groups.forEach(c=>{const p=getChatParticipants(c.guid);console.log('Name:',c.displayName||'(no name set)');console.log('GUID:',c.guid);console.log('Participants:',p.join(', ')||'none');console.log('');});}if(direct.length){console.log('─── Direct Messages ───');direct.forEach(c=>{console.log('Contact:',c.chatIdentifier);console.log('GUID:',c.guid);console.log('');});}})\"",
+    "dev:web": "npm run dev --workspace=web",
+    "build:web": "npm run build --workspace=web"
+  },
+  "workspaces": [
+    "web"
+  ],
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.93.3",
+    "dotenv": "^17.2.3",
+    "imessage-bot": "^0.1.0"
+  }
+}

@@ -4,7 +4,7 @@ A plug-and-play iMessage weight tracking bot + live dashboard, built on [imessag
 
 Group members log their weight by sending `/w` commands in an iMessage group chat. The bot picks it up, stores it in Supabase, and a React dashboard shows the leaderboard and progress charts — updated in real time.
 
-**[View live demo →](https://your-demo-url.netlify.app)**
+**[View live demo →](https://weight-tracker-demo.netlify.app)**
 *(Running with fake data. See [seed-demo.ts](scripts/seed-demo.ts) to generate your own.)*
 
 ---
